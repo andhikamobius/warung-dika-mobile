@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Warna splash Warung Dika -->
+    <color name="splash_bg">#2563EB</color>
+    <!-- Latar ikon adaptif (senada tepi logo) -->
+    <color name="ic_launcher_background">#2557D6</color>
+</resources>
