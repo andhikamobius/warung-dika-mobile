@@ -28,7 +28,12 @@ class ApiClient {
   static const _prefKey = 'server_url';
   static const _timeout = Duration(seconds: 12);
 
+  /// Alamat bawaan bisa diisi saat build APK untuk HP asli, misal:
+  ///   flutter build apk --dart-define=SERVER_URL=http://192.168.1.8/warung_dika_api
+  static const _dariBuild = String.fromEnvironment('SERVER_URL');
+
   static String get alamatBawaan {
+    if (_dariBuild.isNotEmpty) return _dariBuild;
     if (!kIsWeb && Platform.isAndroid) return 'http://10.0.2.2/warung_dika_api';
     return 'http://localhost/warung_dika_api';
   }

@@ -31,6 +31,10 @@ class _LoginScreenState extends State<LoginScreen> {
     super.dispose();
   }
 
+  Future<void> _aturServer() async {
+    if (await showServerDialog(context) && mounted) setState(() => _error = null);
+  }
+
   Future<void> _submit() async {
     if (!_form.currentState!.validate()) return;
     FocusScope.of(context).unfocus();
@@ -76,13 +80,15 @@ class _LoginScreenState extends State<LoginScreen> {
               child: SafeArea(
                 child: Padding(
                   padding: const EdgeInsets.all(8),
-                  child: IconButton(
-                    tooltip: 'Alamat server',
-                    style: IconButton.styleFrom(backgroundColor: Colors.white.withValues(alpha: 0.16)),
-                    onPressed: () async {
-                      if (await showServerDialog(context) && mounted) setState(() => _error = null);
-                    },
-                    icon: const Icon(Icons.dns_rounded, color: Colors.white),
+                  child: TextButton.icon(
+                    style: TextButton.styleFrom(
+                      foregroundColor: Colors.white,
+                      backgroundColor: Colors.white.withValues(alpha: 0.16),
+                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                    ),
+                    onPressed: _aturServer,
+                    icon: const Icon(Icons.dns_rounded, size: 20),
+                    label: const Text('Server', style: TextStyle(fontWeight: FontWeight.w700)),
                   ),
                 ),
               ),
@@ -163,12 +169,24 @@ class _LoginScreenState extends State<LoginScreen> {
             Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(color: context.pal.lossSoft, borderRadius: BorderRadius.circular(12)),
-              child: Row(children: [
-                Icon(Icons.error_outline_rounded, color: context.pal.loss),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Text(_error!, style: TextStyle(color: context.pal.loss, fontWeight: FontWeight.w600)),
-                ),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                Row(children: [
+                  Icon(Icons.error_outline_rounded, color: context.pal.loss),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(_error!, style: TextStyle(color: context.pal.loss, fontWeight: FontWeight.w600)),
+                  ),
+                ]),
+                // Gagal terhubung → langsung tawarkan ganti alamat server (HP asli ≠ emulator).
+                if (!_error!.toLowerCase().contains('sandi')) ...[
+                  const SizedBox(height: 10),
+                  OutlinedButton.icon(
+                    style: OutlinedButton.styleFrom(foregroundColor: context.pal.loss),
+                    onPressed: _aturServer,
+                    icon: const Icon(Icons.dns_rounded, size: 20),
+                    label: const Text('Atur alamat server'),
+                  ),
+                ],
               ]),
             ),
           ],
