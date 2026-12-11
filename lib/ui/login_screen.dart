@@ -73,26 +73,6 @@ class _LoginScreenState extends State<LoginScreen> {
           child: Stack(children: [
             Positioned(top: -120, right: -80, child: _Bubble(320, Colors.white.withValues(alpha: 0.07))),
             Positioned(bottom: -160, left: -120, child: _Bubble(380, Colors.white.withValues(alpha: 0.05))),
-            // Pengaturan alamat server XAMPP
-            Positioned(
-              top: 0,
-              right: 0,
-              child: SafeArea(
-                child: Padding(
-                  padding: const EdgeInsets.all(8),
-                  child: TextButton.icon(
-                    style: TextButton.styleFrom(
-                      foregroundColor: Colors.white,
-                      backgroundColor: Colors.white.withValues(alpha: 0.16),
-                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                    ),
-                    onPressed: _aturServer,
-                    icon: const Icon(Icons.dns_rounded, size: 20),
-                    label: const Text('Server', style: TextStyle(fontWeight: FontWeight.w700)),
-                  ),
-                ),
-              ),
-            ),
             SafeArea(
               child: LayoutBuilder(
                 builder: (context, c) => SingleChildScrollView(
@@ -114,6 +94,27 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                       ),
                     ),
+                  ),
+                ),
+              ),
+            ),
+            // Pengaturan alamat server XAMPP. Diletakkan paling akhir di Stack
+            // supaya berada di atas area scroll dan tombolnya bisa ditekan.
+            Positioned(
+              top: 0,
+              right: 0,
+              child: SafeArea(
+                child: Padding(
+                  padding: const EdgeInsets.all(8),
+                  child: TextButton.icon(
+                    style: TextButton.styleFrom(
+                      foregroundColor: Colors.white,
+                      backgroundColor: Colors.white.withValues(alpha: 0.16),
+                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                    ),
+                    onPressed: _aturServer,
+                    icon: const Icon(Icons.dns_rounded, size: 20),
+                    label: const Text('Server', style: TextStyle(fontWeight: FontWeight.w700)),
                   ),
                 ),
               ),
